@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>Specter Network</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ✨ PARTICLES -->
+<div class="particles"></div>
+
+<!-- 🎥 VIDEO -->
+<video autoplay muted loop playsinline class="bg-video">
+  <source src="bckg.mp4" type="video/mp4">
+</video>
+
+<!-- 🌑 OVERLAY -->
+<div class="overlay"></div>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="ss.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🔊 MUSIC BUTTON -->
+<button id="musicBtn" onclick="toggleMusic()">
+  🔊 Music ON
+</button>
+
+<!-- 🔝 NAVBAR -->
+<nav>
+
+  <div class="logo">
+
+    <img src="logo.png">
+
+    <span>SPECTER</span>
+
+  </div>
+
+  <div class="links">
+
+    <a href="#">Realm</a>
+
+    <a href="#">Lifesteal</a>
+
+  </div>
+
+</nav>
+
+<!-- 🔥 HERO -->
+<header class="hero">
+
+  <h1>SPECTER NETWORK</h1>
+
+  <p>
+    Where Survival Becomes Legend
+  </p>
+
+  <!-- 📦 COPY BOXES -->
+  <div class="copy-boxes">
+
+    <!-- 🎮 MINECRAFT -->
+    <div class="copy-item"
+    onclick="copyText('specter.shortieshost.me')">
+
+      <div class="copy-top">
+
+        <img src="minecraft.png">
+
+        <span>Minecraft IP</span>
+
+      </div>
+
+      <p>specter.shortieshost.me</p>
+
+    </div>
+
+    <!-- 💬 DISCORD -->
+    <div class="copy-item"
+    onclick="copyText('https://discord.gg/PmgPQRJM')">
+
+      <div class="copy-top">
+
+        <img src="discord.png">
+
+        <span>Discord Invite</span>
+
+      </div>
+
+      <p>Click to copy</p>
+
+    </div>
+
+  </div>
+
+</header>
+
+<!-- 🌌 MAIN GRID -->
+<section class="main-grid">
+
+  <!-- 🌌 REALM -->
+  <div class="info-card realm-card">
+
+    <div class="card-overlay"></div>
+
+    <div class="card-content">
+
+      <h2>🌌 Specter Realm</h2>
+
+      <p>
+        Active Discord community with giveaways every 24 hours,
+        active voice chats and daily events.
+      </p>
+
+      <ul>
+
+        <li>🎁 Daily Giveaways</li>
+
+        <li>🎙️ Active Voice Chats</li>
+
+        <li>👥 Friendly Community</li>
+
+        <li>🛡️ Strong Moderation</li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+  <!-- ⚔️ LIFESTEAL -->
+  <div class="info-card life-card">
+
+    <div class="card-overlay"></div>
+
+    <div class="card-content">
+
+      <h2>⚔️ Specter Lifesteal</h2>
+
+      <p>
+        Competitive Lifesteal experience with PvP battles,
+        clans and advanced protection systems.
+      </p>
+
+      <ul>
+
+        <li>❤️ Lifesteal System</li>
+
+        <li>🛡️ Anti-Grief Protection</li>
+
+        <li>🏰 Clans & Alliances</li>
+
+        <li>⚡ Smooth PvP</li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 🔻 FOOTER -->
+<footer>
+  © 2026 Specter Network
+</footer>
+
+<!-- ✅ TOAST -->
+<div id="toast">
+  تم النسخ ✔
+</div>
+
+<!-- ⚡ SCRIPT -->
+<script>
+
+/* 📋 COPY */
+function copyText(text){
+
+  navigator.clipboard.writeText(text);
+
+  const toast =
+  document.getElementById("toast");
+
+  toast.classList.add("show");
+
+  setTimeout(() => {
+
+    toast.classList.remove("show");
+
+  },1500);
+}
+
+/* 🎵 MUSIC */
+const music =
+document.getElementById("bgMusic");
+
+const btn =
+document.getElementById("musicBtn");
+
+let started = false;
+
+/* تشغيل تلقائي بعد أول تفاعل */
+function autoPlayMusic(){
+
+  if(started) return;
+
+  music.volume = 0.4;
+
+  music.play().then(() => {
+
+    started = true;
+
+    btn.innerHTML =
+    "🔊 Music ON";
+
+  }).catch(() => {});
+}
+
+/* أي تفاعل يشغل الموسيقى */
+document.addEventListener(
+"click",
+autoPlayMusic
+);
+
+document.addEventListener(
+"mousemove",
+autoPlayMusic
+);
+
+document.addEventListener(
+"keydown",
+autoPlayMusic
+);
+
+/* زر التشغيل والإيقاف */
+function toggleMusic(){
+
+  if(music.paused){
+
+    music.play();
+
+    btn.innerHTML =
+    "🔊 Music ON";
+
+  }else{
+
+    music.pause();
+
+    btn.innerHTML =
+    "🔇 Music OFF";
+  }
+}
+
+</script>
+
+</body>
+</html>
